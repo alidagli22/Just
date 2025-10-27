@@ -1,0 +1,147 @@
+<!-- html/admin.html (modified to include discount modal and discounts script) -->
+<link href="../css/admin.css" rel="stylesheet">
+
+<html>
+	<body>
+		<div id="what_to_do_with_data" class="choices_buttons big_buttons" style="display: none;">
+			<h1>Devam eden bir Borsa var.</h1>
+			<div class="multiple_buttons_container">
+				<div id="resume" class="zoom gradient_div" style="background-image: linear-gradient( 111.1deg, rgba(0,40,70,1) -4.8%, rgb(115 228 255) 82.7%, rgb(123 255 183) 97.2% );">
+					<h2>Devam Et</h2>
+				
+				</div>
+				<div id="download" class="zoom gradient_div" style="background-image: linear-gradient( 18deg, rgba(0,40,70,1) -4.8%, rgb(115 228 255) 82.7%, rgb(123 255 183) 97.2% );">
+					<h2>Verileri İndir</h2>
+					
+				</div>
+				<div id="reset" class="zoom gradient_div" style="background-image: linear-gradient( 264deg, rgb(4, 55, 94) -4.8%, rgb(83, 209, 241) 88.7%, rgb(123, 255, 242) 98.2% );">
+					<h2>Temiz Başlangıç</h2>
+					<p>0 dan Borsa Başlat</p>
+				</div>
+			</div>
+		</div>
+		<div id="start_the_party" class="choices_buttons big_buttons" style="display: none;">
+			<h1>Merhaba !</h1>
+			<div class="multiple_buttons_container">
+				<div id="schedule_start" class="zoom gradient_div" style="background-image: linear-gradient( 237deg,  rgb(0 40 70) -4.8%, rgb(255 115 115 / 52%) 72.7%, rgba(255,175,123,1) 100% )">
+					<h2>Borsa Planla</h2>
+					
+				</div>
+				<div id="start_now" class="zoom gradient_div" style="background-image: linear-gradient( 111.1deg,  rgba(0,40,70,1) -4.8%, rgba(255,115,115,1) 82.7%, rgba(255,175,123,1) 97.2% );">
+					<h2>Şimdi Borsa'yı Başlat</h2>
+					
+				</div>
+			</div>
+		</div>
+		<div id="scheduler" class="scheduler_settings big_buttons" style="display: none;">
+			<h1>Gerisayım Ayarla</h1>
+			<div class="multiple_buttons_container">
+				<div id="schedule_start" class="gradient_div" style="background-image: linear-gradient(41deg, #5a5ca3  0%, #ed8ad2 100%);">
+					<h2>Başlat</h2>
+					<input type="date" class="datepicker-input" required>
+					<p></p>
+					<input type="time" class="datepicker-input" required>
+					<p></p>
+					<script>
+						document.querySelector("#schedule_start input[type=date]").valueAsDate = new Date();
+					</script>
+				</div>
+				<div id="schedule_message" class="gradient_div" style="background-image: linear-gradient(336deg, #7560a7 0%, #df6cbe 100%); height:fit-content;">
+					<h2>Mesaj = </h2>
+					<input type="text">
+					<p></p>
+				</div>
+			</div>
+			<div style="margin-top: 40px;">
+				<div id="validate_schedule" class="gradient_button" style="background-image: linear-gradient(193deg, #775ca9 0%, #ed8ad2 100%);">
+					Onayla
+				</div>
+			</div>
+		</div>
+		<div id="stock_market" style="display: none;">
+			<div id="top_line">
+				<div id="party_info">
+					<div>Yeni Fiyatlara <span id="remaining_time_til_new_prices"></span></div>
+				</div>
+				<div id="button_parametres">
+					<div>Parametreler</div>
+				</div>
+				<div id="krach">
+					Patlat
+				</div>
+			</div>
+			<div id="drinks">
+				<template>
+					<div class="drink" id="trigram">
+						<div class="name"><span class="trigram">MAR</span> - aux canards dans l'étang</div>
+						<div class="infos">
+							<div class="prices">
+								<span class="actual_price">3 TL45</span>
+								<div>
+									<div class="initial_price">2 TL32</div>
+									<div class="variation">+24%</div>
+								</div>
+							</div>
+							<div class="add_sale">+1</div>
+						</div>
+					</div>
+				</template>
+			</div>
+		</div>
+		<div id="parametres" style="display: none;" class="big_buttons">
+			<div class="multiple_buttons_container">
+				<div class="parametre gradient_div" style="background-image: linear-gradient(240deg, #ff823c 0%, #ffc94c 100%);">
+					<h2>Yenilenme Periyodu</h2>
+					<input type="number" id="parametre_refresh_period" value=""/>
+					<p>Belirlenen saniye içerisinde yenile</p>
+				</div>
+				<div class="parametre gradient_div" style="background-image: linear-gradient(99deg, #ff823c 0%, #ffc94c 100%);">
+					<h2>Fiyat Değişikliği oranı</h2>
+					<input type="number" id="parametre_prices_var_amp" value="">
+				
+				</div>
+			</div>
+			<div style="margin-top: 40px;">
+				<div id="validate_parametres" class="gradient_button" style="background-image: linear-gradient(193deg, #ff823c 0%, #ffc94c 100%);">
+					Onayla
+				</div>
+			</div>
+		</div>
+
+        <!-- Discount modal -->
+        <div id="discount_modal" style="display:none; position:fixed; left:0; top:0; right:0; bottom:0; background:rgba(0,0,0,0.6); align-items:center; justify-content:center; z-index:9999;">
+            <div style="background:#fff; color:#000; padding:18px; border-radius:8px; width:320px; margin:40px auto; position:relative;">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <h3 style="margin:0">İndirimi Uygula <span class="modal_trigram" style="font-weight:600"></span></h3>
+                    <button id="discount_close" style="background:transparent; border:none; font-size:18px; cursor:pointer;">✕</button>
+                </div>
+                <div style="margin-top:10px;">
+                    <label>Oran (%)</label>
+                    <input id="discount_percent" type="number" min="1" max="99" style="width:100%; padding:6px; margin-top:6px;" />
+                </div>
+                <div style="margin-top:8px;">
+                    <label>Süre (Dakika)</label>
+                    <input id="discount_duration" type="number" min="1" value="5" style="width:100%; padding:6px; margin-top:6px;" />
+                </div>
+                <div style="display:flex; gap:8px; margin-top:12px; justify-content:flex-end;">
+                    <button id="discount_cancel" style="background:#d9534f; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">İndirimi İptal Et</button>
+                    <button id="discount_apply" style="background:#5cb85c; color:#fff; border:none; padding:8px 12px; border-radius:6px; cursor:pointer;">Onayla</button>
+                </div>
+            </div>
+        </div>
+
+	</body>
+</html>
+
+<script src="../js/data.js"></script>
+<script src="../js/tabs.js"></script>
+
+<script src="../parametres/default_prices.js"></script>
+<script src="../js/countdown.js"></script>
+<script src="../js/indexes.js"></script>
+<script src="../js/sales.js"></script>
+<script src="../js/prices.js"></script>
+<script src="../js/sale_animation.js"></script>
+<script src="../js/sale_button.js"></script>
+<script src="../js/discounts.js"></script>
+<script src="../js/page_admin.js"></script>
